@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Black Horse Motors | Sport avtomobillari</title>
+    <meta name="description" content="Black Horse Motors — sport va premium avtomobillar katalogi: Porsche, BMW, Mercedes-AMG, Lamborghini, Ferrari, Audi.">
+    <meta name="theme-color" content="#0a0a0a">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="uz_UZ">
+    <meta property="og:title" content="Black Horse Motors | Sport avtomobillari">
+    <meta property="og:description" content="Sport va premium avtomobillar katalogi.">
+    <!-- Joylashtirgandan keyin to'liq manzilga almashtiring: https://.../images/porsche.webp -->
+    <meta property="og:image" content="images/porsche.webp">
+
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="preload" as="image" href="images/porsche.webp">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <a href="#main" class="skip-link">Asosiy mazmunga o‘tish</a>
+
+    <!-- NAVBAR -->
+    <header class="header">
+        <nav class="navbar container" aria-label="Asosiy menyu">
+            <a href="#home" class="logo">
+                <img src="images/logo.png" alt="Black Horse Motors" width="125" height="75">
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Bosh sahifa</a></li>
+                <li><a href="#catalog">Avtomobillar</a></li>
+                <li><a href="#about">Biz haqimizda</a></li>
+                <li><a href="#services">Xizmatlar</a></li>
+                <li><a href="#faq">Savollar</a></li>
+                <li><a href="#contact">Aloqa</a></li>
+            </ul>
+
+            <a href="#catalog" class="btn btn-primary nav-cta">Katalog</a>
+
+            <button class="menu-toggle" id="menuToggle"
+                    aria-label="Menyuni ochish"
+                    aria-controls="navLinks"
+                    aria-expanded="false">☰</button>
+        </nav>
+    </header>
+
+    <main id="main">
+
+        <!-- HERO -->
+        <section class="hero" id="home">
+            <div class="hero-overlay"></div>
+
+            <div class="container hero-content">
+                <span class="subtitle">BLACK HORSE MOTORS</span>
+
+                <h1>
+                    TEZLIK.<br>
+                    QUVVAT.<br>
+                    <span>CHEGARASIZ.</span>
+                </h1>
+
+                <p>
+                    Sport avtomobillari olamini kashf eting.
+                    Har bir harakatda kuch va hayajonni his qiling.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#catalog" class="btn btn-primary">Avtomobillarni ko‘rish</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- KATALOG -->
+        <section class="section" id="catalog">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="subtitle">KATALOG</span>
+                    <h2>Bizning avtomobillar</h2>
+                    <p>Tezlik va mukammallik uyg‘unligi.</p>
+                </div>
+
+                <div class="catalog-toolbar">
+                    <div class="search-box">
+                        <label for="searchInput" class="sr-only">Avtomobil qidirish</label>
+                        <input type="search" id="searchInput"
+                               placeholder="Avtomobil qidirish (masalan: GT3, BMW)"
+                               autocomplete="off">
+                    </div>
+
+                    <div class="sort-box">
+                        <label for="sortSelect" class="sr-only">Saralash</label>
+                        <select id="sortSelect">
+                            <option value="default">Saralash: standart</option>
+                            <option value="power-desc">Eng kuchli avval</option>
+                            <option value="accel-asc">Eng tez tezlanish avval</option>
+                            <option value="speed-desc">Eng yuqori tezlik avval</option>
+                            <option value="name-asc">Nomi bo‘yicha (A–Z)</option>
+                        </select>
+                    </div>
+
+                    <button type="button" class="fav-toggle" id="favToggle" aria-pressed="false">
+                        <span aria-hidden="true">♥</span> Sevimlilar
+                        <span class="fav-count" id="favCount">0</span>
+                    </button>
+                </div>
+
+                <div class="filters" id="filters" role="group" aria-label="Brend bo‘yicha filtr"></div>
+
+                <p class="results-info" id="resultsInfo" aria-live="polite"></p>
+
+                <div class="car-grid" id="carGrid"></div>
+
+                <p class="empty-state" id="emptyState" hidden></p>
+
+            </div>
+        </section>
+
+        <!-- BIZ HAQIMIZDA -->
+        <section class="section about" id="about">
+            <div class="container about-grid">
+
+                <div class="about-image">
+                    <img src="images/lamborghini.webp"
+                         alt="Black Horse Motors avtosalonidagi sport avtomobil"
+                         width="1400" height="788" loading="lazy">
+                </div>
+
+                <div class="about-content">
+                    <span class="subtitle">BIZ HAQIMIZDA</span>
+                    <h2>Tezlik — bu hayot tarzi.</h2>
+
+                    <p>
+                        Black Horse Motors — sport va premium avtomobillarga
+                        bag‘ishlangan zamonaviy avtosalon konsepsiyasi.
+                    </p>
+                    <p>
+                        Maqsadimiz — avtomobil ixlosmandlariga quvvat, sifat va
+                        zamonaviy dizaynni bir joyda namoyish etish.
+                    </p>
+
+                    <div class="stats" id="stats"></div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- XIZMATLAR -->
+        <section class="section services" id="services">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="subtitle">XIZMATLAR</span>
+                    <h2>Siz uchun imkoniyatlar</h2>
+                </div>
+
+                <div class="service-grid">
+                    <article class="service-card">
+                        <span class="service-number">01</span>
+                        <h3>Avtomobil tanlash</h3>
+                        <p>Talablaringizga mos sport avtomobilini tanlash bo‘yicha maslahat.</p>
+                    </article>
+
+                    <article class="service-card">
+                        <span class="service-number">02</span>
+                        <h3>Test-drive</h3>
+                        <p>Avtomobilni yaqindan o‘rganish va sinov haydovi uchun ariza.</p>
+                    </article>
+
+                    <article class="service-card">
+                        <span class="service-number">03</span>
+                        <h3>Texnik maslahat</h3>
+                        <p>Avtomobillarning texnik xususiyatlari haqida ma’lumot.</p>
+                    </article>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SAVOL-JAVOB -->
+        <section class="section faq" id="faq">
+            <div class="container faq-container">
+
+                <div class="section-heading">
+                    <span class="subtitle">SAVOLLAR</span>
+                    <h2>Ko‘p beriladigan savollar</h2>
+                </div>
+
+                <details class="faq-item">
+                    <summary>Test-drive qanday o‘tadi?</summary>
+                    <p>Ariza qoldirasiz, menejer siz bilan bog‘lanib, qulay vaqtni kelishadi. Sinov haydovi oldidan haydovchilik guvohnomasi talab qilinadi.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Avtomobil narxini qanday bilsam bo‘ladi?</summary>
+                    <p>Narxlar so‘rov asosida beriladi. Katalogdagi "Batafsil" orqali avtomobilni tanlab, aloqa formasini to‘ldiring.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Texnik xususiyatlar aniqmi?</summary>
+                    <p>Sahifadagi ma’lumotlar namunaviy va tanishuv uchun berilgan. Aniq ko‘rsatkichlar avtomobilning yili va komplektatsiyasiga qarab farq qilishi mumkin.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Bu haqiqiy avtosalonmi?</summary>
+                    <p>Yo‘q, Black Horse Motors — portfolio uchun yaratilgan demo loyiha. Forma orqali ma’lumotlar yuborilmaydi.</p>
+                </details>
+
+            </div>
+        </section>
+
+        <!-- ALOQA -->
+        <section class="section contact" id="contact">
+            <div class="container contact-grid">
+
+                <div class="contact-content">
+                    <span class="subtitle">BOG‘LANISH</span>
+                    <h2>Orzuingizdagi avtomobilni tanlang.</h2>
+                    <p>
+                        Test-drive yoki avtomobil haqida ma’lumot olish
+                        uchun ariza shaklini to‘ldiring.
+                    </p>
+                    <p>Black Horse Motors — demo loyiha.</p>
+                </div>
+
+                <form class="contact-form" id="contactForm" novalidate>
+
+                    <label for="name">Ismingiz</label>
+                    <input type="text" id="name" name="name"
+                           placeholder="Ismingizni kiriting"
+                           autocomplete="name" required>
+
+                    <label for="phone">Telefon raqamingiz</label>
+                    <input type="tel" id="phone" name="phone"
+                           placeholder="+998 90 123 45 67"
+                           autocomplete="tel" inputmode="tel" required>
+
+                    <label for="car">Avtomobil</label>
+                    <select id="car" name="car" required></select>
+
+                    <label for="message">Xabaringiz</label>
+                    <textarea id="message" name="message"
+                              placeholder="Xabaringizni yozing"
+                              rows="4"></textarea>
+
+                    <!-- Honeypot: odamlarga ko'rinmaydi, botlar to'ldiradi -->
+                    <div class="hp-field" aria-hidden="true">
+                        <label for="website">Veb-sayt</label>
+                        <input type="text" id="website" name="website"
+                               tabindex="-1" autocomplete="off">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="submitBtn">
+                        Ariza yuborish
+                    </button>
+
+                    <p id="formStatus" role="status" aria-live="polite"></p>
+
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL -->
+    <dialog class="car-modal" id="carModal" aria-labelledby="modalTitle">
+        <button class="modal-close" id="modalClose" aria-label="Oynani yopish">✕</button>
+        <div id="modalContent"></div>
+    </dialog>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <img src="images/logo.png" alt="Black Horse Motors" width="140" height="93" loading="lazy">
+                <p>Tezlik. Quvvat. Chegarasiz.</p>
+            </div>
+            <div class="footer-copy">
+                <p>© 2026 Black Horse Motors.</p>
+                <p>Portfolio uchun demo loyiha. Texnik ma’lumotlar taxminiy.</p>
+            </div>
+        </div>
+    </footer>
+
+    <button class="to-top" id="toTop" aria-label="Tepaga qaytish">↑</button>
+
+    <script src="js/cars.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
